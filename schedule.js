@@ -46,7 +46,11 @@
       'Fractured Peaks': 'Pics Brisés', 'Scosglen': 'Scosglen', 'Dry Steppes': 'Steppes Arides',
       'Kehjistan': 'Kehjistan', 'Hawezar': 'Hawezar', 'Nahantu': 'Nahantu', 'Skovos': 'Skovos'
     },
-    en: {}
+    en: {},
+    // Traduction officielle polonaise de Diablo IV (régions). Les noms des boss et des
+    // autres régions restent identiques. Le jeu n'existe pas en suédois : noms anglais.
+    pl: { 'Fractured Peaks': 'Strzaskane Szczyty', 'Dry Steppes': 'Suche Stepy' },
+    sv: {}
   };
   const ARENAS = {
     'Fractured Peaks': 'The Crucible', 'Scosglen': 'Caen Adar', 'Dry Steppes': 'Saraan Caldera',

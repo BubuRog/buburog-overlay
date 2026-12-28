@@ -1,6 +1,6 @@
 {
   "name": "buburog-overlay",
-  "version": "1.0.62",
+  "version": "1.0.63",
   "description": "BubuRog Diablo IV Stream Overlay",
   "main": "main.js",
   "scripts": {
@@ -22,7 +22,7 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "BubuRog-Overlay-v62.exe"
+      "artifactName": "BubuRog-Overlay-v63.exe"
     },
     "files": [
       "**/*",

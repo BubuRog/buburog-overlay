@@ -188,7 +188,10 @@ ipcMain.handle('fetch-timer-data', async (e, opts) => {
 });
 
 // ── OAuth Twitch ──
-ipcMain.handle('start-oauth', async () => {
+ipcMain.handle('start-oauth', async (e, uiLang) => {
+  const I18N = require('./i18n.js');
+  const L = I18N.LANGS.includes(uiLang) ? uiLang : 'fr';
+  const tx = k => I18N.tl(L, k).replace(/[<>&`$\\]/g, '').replace(/'/g, '’');
   if (oauthServer) {
     try { oauthServer.close(); } catch(e) {}
     oauthServer = null;
@@ -206,23 +209,23 @@ ipcMain.handle('start-oauth', async () => {
       if (url.pathname === '/callback') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         res.end(`<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Connexion Twitch</title></head>
+<html lang="${L}">
+<head><meta charset="utf-8"><title>${tx('oauthTitle')}</title></head>
 <body style="background:#0e0e10;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;gap:16px">
-  <div id="msg">🔄 Connexion en cours...</div>
+  <div id="msg">${tx('oauthWait')}</div>
   <script>
     try {
       const hash = window.location.hash.substring(1);
       const params = new URLSearchParams(hash);
       const token = params.get('access_token');
       if (token) {
-        document.getElementById('msg').innerHTML = '<h2>✅ Connexion réussie !</h2><p>Tu peux fermer cet onglet et revenir sur BubuRog Overlay.</p>';
+        document.getElementById('msg').innerHTML = '<h2>${tx('oauthOk')}</h2><p>${tx('oauthOkSub')}</p>';
         fetch('/token?t=' + encodeURIComponent(token)).catch(() => {});
       } else {
-        document.getElementById('msg').innerHTML = '<h2>❌ Erreur</h2><p>Token non trouvé. Réessaie.</p>';
+        document.getElementById('msg').innerHTML = '<h2>${tx('oauthErr')}</h2><p>${tx('oauthErrSub')}</p>';
       }
     } catch(e) {
-      document.getElementById('msg').innerHTML = '<h2>❌ Erreur JS</h2><pre>' + e.message + '</pre>';
+      document.getElementById('msg').innerHTML = '<h2>${tx('oauthErr')}</h2><pre>' + e.message + '</pre>';
     }
   </script>
 </body>

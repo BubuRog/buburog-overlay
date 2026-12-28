@@ -1,4 +1,4 @@
-// ===== BubuRog Overlay — alertes sonores des événements D4 =====
+// ===== BubuRog Overlay — alertes sonores des événements D4 (v63 : annonces en fr/en/pl/sv) =====
 // Sons synthétisés (Web Audio, aucun fichier à fournir) + annonce vocale facultative.
 // Le son sort sur la sortie audio par défaut de Windows : si OBS capture l'« Audio du bureau »,
 // les viewers l'entendront aussi (c'est voulu ou pas : réglable dans OBS).
@@ -111,12 +111,29 @@
     } catch (e) { console.log('[BubuRog alerts] audio error:', e.message); }
   }
 
-  function speak(text, lang) {
+  // ── Voix Windows ──
+  // Les voix se chargent de façon asynchrone ; on garde la liste à jour.
+  let voices = [];
+  function loadVoices() { try { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; } catch (e) { voices = []; } }
+  if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  const VOICE_CODES = { fr: 'fr-FR', en: 'en-US', pl: 'pl-PL', sv: 'sv-SE' };
+  function findVoice(l) {
+    const pre = (VOICE_CODES[l] || 'en-US').slice(0, 2).toLowerCase();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(pre)) || null;
+  }
+  // Langue réellement utilisable pour l'annonce : celle demandée si Windows a une voix
+  // pour elle, sinon l'anglais (toujours présent sur Windows).
+  function voiceLang(l) {
+    if (!voices.length) loadVoices();
+    if (!voices.length || findVoice(l)) return l;
+    return findVoice('en') ? 'en' : l;
+  }
+  function speak(text, l) {
     if (!cfg.voice || !text || !window.speechSynthesis) return;
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === 'en' ? 'en-US' : 'fr-FR';
-      const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(u.lang.slice(0, 2)));
+      u.lang = VOICE_CODES[l] || 'fr-FR';
+      const v = findVoice(l);
       if (v) u.voice = v;
       u.volume = Math.min(1, cfg.volume / 100);
       u.rate = 1.05;
@@ -140,11 +157,13 @@
       const lead = (+c.lead || 0) * 60;
       if (lead > 0) fire(now, ev.start - lead, `${ev.id}:${ev.start}:pre`, () => {
         play('pre');
-        setTimeout(() => speak(ui.preText(ev, c.lead)), 700);
+        const L = voiceLang(ui.lang());
+        setTimeout(() => speak(ui.preText(ev, c.lead, L), L), 700);
       });
       if (c.atStart) fire(now, ev.start, `${ev.id}:${ev.start}:start`, () => {
         play(group);
-        setTimeout(() => speak(ui.startText(ev)), group === 'wb' ? 2600 : 1500);
+        const L = voiceLang(ui.lang());
+        setTimeout(() => speak(ui.startText(ev, L), L), group === 'wb' ? 2600 : 1500);
       });
     }
     if (fired.size > 400) { const a = Array.from(fired).slice(-200); fired.clear(); a.forEach(k => fired.add(k)); }
@@ -163,7 +182,7 @@
   }
 
   root.D4Alerts = {
-    get cfg() { return cfg; }, save, play, speak, check,
+    get cfg() { return cfg; }, save, play, speak, check, voiceLang,
     unlock() { try { ac(); } catch (e) {} }
   };
 })(window);

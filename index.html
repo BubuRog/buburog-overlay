@@ -686,7 +686,9 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
 .timer-row.dim { opacity: 0.55; }
 .btn-small.muted { opacity: 0.45; filter: grayscale(1); }
 .alert-row { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid rgba(255,255,255,0.04); }
-.alert-row .lbl { flex:1; font-size:11px; color:var(--d4-text); }
+.alert-row .lbl { flex:1; font-size:11px; color:var(--d4-text); white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.alert-row select { max-width:112px; flex-shrink:1; min-width:0; }
+.alert-row .toggle, .alert-row .mini { flex-shrink:0; }
 .alert-row select {
   background: rgba(14,11,18,0.85); color: var(--d4-gold); border: 1px solid rgba(176,170,184,0.2);
   border-radius: 2px; font-size: 10px; padding: 2px 3px; font-family: var(--font-d4);
@@ -696,6 +698,9 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
 .btn-test { background: rgba(14,11,18,0.7); border:1px solid rgba(176,170,184,0.2); color:var(--d4-text-dim);
   border-radius:2px; font-size:10px; padding:2px 5px; cursor:pointer; }
 .btn-test:hover { border-color: var(--d4-gold); color: var(--d4-gold); }
+
+/* ===== v63 : langues ===== */
+.auth-lang { display:flex; gap:6px; justify-content:center; margin-top:14px; }
 
 /* ===== v62 : chat Twitch fidèle (emotes, badges, couleurs, /me) ===== */
 .chat-emote {
@@ -715,33 +720,30 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
 <div id="page-auth" class="page">
   <div id="auth-drag-handle"><span></span><span></span><span></span></div>
   <h1><span class="d4-rune">✦</span> BubuRog Overlay <span class="d4-rune">✦</span></h1>
-  <p>Connecte-toi avec Twitch pour accéder à toutes les fonctionnalités de l'overlay.</p>
+  <p data-i18n="authIntro">Connecte-toi avec Twitch pour accéder à toutes les fonctionnalités de l'overlay.</p>
   <div class="d4-divider"><span>⚔</span></div>
-  <button class="btn-auth" id="btn-twitch-auth">
-    Se connecter avec Twitch
-  </button>
-  <button class="btn-guest" id="btn-guest">
-    ⚔ Mode invité (buburog)
-  </button>
+  <button class="btn-auth" id="btn-twitch-auth" data-i18n="authLogin">Se connecter avec Twitch</button>
+  <button class="btn-guest" id="btn-guest" data-i18n="authGuest">⚔ Mode invité (buburog)</button>
   <div id="auth-status"></div>
+  <div class="auth-lang" id="auth-lang"></div>
 </div>
 
 <!-- ===== PAGE CHANNEL ===== -->
 <div id="page-channel" class="page">
-  <h2>✦ Quelle chaîne ? ✦</h2>
-  <p>Rejoins ta chaîne ou celle d'un autre streamer.</p>
+  <h2 data-i18n="chTitle">✦ Quelle chaîne ? ✦</h2>
+  <p data-i18n="chIntro">Rejoins ta chaîne ou celle d'un autre streamer.</p>
   <div id="ch-own-btn" class="channel-own" style="display:none">
     <img id="ch-own-avatar" src="" alt="">
     <div class="ch-info">
       <div id="ch-own-name" class="ch-name"></div>
-      <div class="ch-sub">Ma chaîne</div>
+      <div class="ch-sub" data-i18n="chMine">Ma chaîne</div>
     </div>
     <span style="color:var(--d4-gold)">→</span>
   </div>
-  <div style="color:var(--d4-text-dim);font-size:11px;text-align:center;opacity:0.7">— autre chaîne —</div>
+  <div style="color:var(--d4-text-dim);font-size:11px;text-align:center;opacity:0.7" data-i18n="chOther">— autre chaîne —</div>
   <div class="channel-input-row">
-    <input type="text" id="ch-input" placeholder="Nom de chaîne...">
-    <button class="btn-join" id="ch-join-btn">Rejoindre</button>
+    <input type="text" id="ch-input" placeholder="Nom de chaîne..." data-i18n-ph="chPh">
+    <button class="btn-join" id="ch-join-btn" data-i18n="join">Rejoindre</button>
   </div>
 </div>
 
@@ -754,9 +756,9 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
       <div class="panel-dot gold"></div>
       <div class="panel-title" id="timer-panel-title">D4 ÉVÉNEMENTS</div>
       <div class="timer-header-btns">
-        <span id="api-badge" title="Statut API timers" style="font-size:9px;opacity:0.6;letter-spacing:0;font-family:monospace;padding:1px 4px;border-radius:2px;background:rgba(0,0,0,0.4)">…</span>
-        <button class="btn-small" id="btn-sound" title="Alertes sonores (clic : couper / réactiver)">🔔</button>
-        <button class="btn-small" id="btn-lang" title="Langue">🌐</button>
+        <span id="api-badge" title="Statut des timers" style="font-size:9px;opacity:0.6;letter-spacing:0;font-family:monospace;padding:1px 4px;border-radius:2px;background:rgba(0,0,0,0.4)">…</span>
+        <button class="btn-small" id="btn-sound" title="">🔔</button>
+        <button class="btn-small" id="btn-lang" data-i18n-title="langTitle" title="Langue" style="font-size:9px;font-weight:bold;min-width:24px">FR</button>
         <button class="btn-small" id="btn-settings">⚙</button>
         <button class="btn-small" id="btn-logout">⏏</button>
       </div>
@@ -827,7 +829,7 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
       <div class="panel-dot"></div>
       <div class="panel-title" id="chat-panel-title">LIVE</div>
       <span id="chat-channel-label"></span>
-      <button class="refresh-btn" id="refresh-viewers" title="Rafraîchir">🔄</button>
+      <button class="refresh-btn" id="refresh-viewers" title="Rafraîchir" data-i18n-title="refresh">🔄</button>
       <!-- Tabs plateforme -->
       <div class="platform-tabs">
         <button class="platform-tab twitch active" id="tab-twitch" title="Twitch">🟣</button>
@@ -866,10 +868,14 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
 <!-- ===== PAGE SETTINGS ===== -->
 <div id="page-settings" class="page">
   <div class="settings-header">
-    <button class="btn-back" id="btn-back">← Retour</button>
-    <div class="settings-title">⚙ Paramètres</div>
+    <button class="btn-back" id="btn-back" data-i18n="back">← Retour</button>
+    <div class="settings-title" data-i18n="settTitle">⚙ Paramètres</div>
   </div>
   <div class="settings-body">
+    <div class="settings-section">
+      <div class="settings-section-title" data-i18n="settLang">Langue</div>
+      <div class="settings-row" id="sett-lang-row" style="gap:6px;justify-content:flex-start"></div>
+    </div>
     <div class="settings-section">
       <div class="settings-section-title" id="sett-title-display">Affichage</div>
       <div class="settings-row">
@@ -910,81 +916,81 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
       </div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-title">🔔 Alertes sonores</div>
+      <div class="settings-section-title" data-i18n="alTitle">🔔 Alertes sonores</div>
       <div class="settings-row">
-        <div><div class="settings-row-label">Activer les alertes</div><div class="settings-row-sub">Aussi via le bouton 🔔 en haut</div></div>
+        <div><div class="settings-row-label" data-i18n="alEnable">Activer les alertes</div><div class="settings-row-sub" data-i18n="alEnableSub">Aussi via le bouton 🔔 en haut</div></div>
         <label class="toggle"><input type="checkbox" id="al-enabled"><span class="toggle-slider"></span></label>
       </div>
       <div class="alert-row">
-        <span class="lbl">💀 Boss</span>
-        <select id="al-wb-lead" title="Pré-alerte"></select>
-        <label class="mini" title="Son au spawn"><input type="checkbox" id="al-wb-start">spawn</label>
+        <span class="lbl" data-i18n="alBoss">💀 Boss</span>
+        <select id="al-wb-lead" title="Pré-alerte" data-i18n-title="alPreTitle"></select>
+        <label class="mini" title="Son au spawn" data-i18n-title="alSpawnTitle"><input type="checkbox" id="al-wb-start"><span data-i18n="alSpawn">spawn</span></label>
         <label class="toggle"><input type="checkbox" id="al-wb-on"><span class="toggle-slider"></span></label>
       </div>
       <div class="alert-row">
-        <span class="lbl">🔥 Vague</span>
-        <select id="al-ht-lead" title="Pré-alerte"></select>
-        <label class="mini" title="Son au début"><input type="checkbox" id="al-ht-start">début</label>
+        <span class="lbl" data-i18n="alHt">🔥 Vague</span>
+        <select id="al-ht-lead" title="Pré-alerte" data-i18n-title="alPreTitle"></select>
+        <label class="mini" title="Son au début" data-i18n-title="alStartTitle"><input type="checkbox" id="al-ht-start"><span data-i18n="alStart">début</span></label>
         <label class="toggle"><input type="checkbox" id="al-ht-on"><span class="toggle-slider"></span></label>
       </div>
       <div class="alert-row">
-        <span class="lbl" style="padding-left:14px;font-size:10px;color:var(--d4-text-dim)">↳ inclure Nahantu / Skovos</span>
-        <label class="mini"><input type="checkbox" id="al-ht-exp">oui</label>
+        <span class="lbl" style="padding-left:14px;font-size:10px;color:var(--d4-text-dim)" data-i18n="alHtExp">↳ inclure Nahantu / Skovos</span>
+        <label class="mini"><input type="checkbox" id="al-ht-exp"><span data-i18n="alYes">oui</span></label>
       </div>
       <div class="alert-row">
-        <span class="lbl">👹 Légion</span>
-        <select id="al-lg-lead" title="Pré-alerte"></select>
-        <label class="mini" title="Son au début"><input type="checkbox" id="al-lg-start">début</label>
+        <span class="lbl" data-i18n="alLg">👹 Légion</span>
+        <select id="al-lg-lead" title="Pré-alerte" data-i18n-title="alPreTitle"></select>
+        <label class="mini" title="Son au début" data-i18n-title="alStartTitle"><input type="checkbox" id="al-lg-start"><span data-i18n="alStart">début</span></label>
         <label class="toggle"><input type="checkbox" id="al-lg-on"><span class="toggle-slider"></span></label>
       </div>
       <div class="settings-row">
-        <div><div class="settings-row-label">Annonce vocale</div><div class="settings-row-sub">« Boss mondial Azmodan dans 5 minutes, Pics Brisés »</div></div>
+        <div><div class="settings-row-label" data-i18n="alVoice">Annonce vocale</div><div class="settings-row-sub" id="al-voice-sample">« Boss mondial Azmodan dans 5 minutes, Pics Brisés »</div></div>
         <label class="toggle"><input type="checkbox" id="al-voice"><span class="toggle-slider"></span></label>
       </div>
       <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:6px">
-        <div class="settings-row-label">Volume</div>
+        <div class="settings-row-label" data-i18n="alVolume">Volume</div>
         <div style="display:flex;align-items:center;gap:8px;width:100%">
           <input type="range" id="al-volume" min="0" max="100" value="70" style="flex:1;accent-color:var(--d4-blood)">
           <span id="al-volume-value" style="font-size:10px;color:var(--d4-gold);min-width:28px;text-align:right">70%</span>
         </div>
       </div>
       <div class="settings-row" style="gap:4px;justify-content:flex-start;flex-wrap:wrap">
-        <span class="settings-row-sub" style="margin-right:4px">Tester :</span>
-        <button class="btn-test" data-test="wb">💀 Boss</button>
-        <button class="btn-test" data-test="ht">🔥 Vague</button>
-        <button class="btn-test" data-test="lg">👹 Légion</button>
-        <button class="btn-test" data-test="pre">⏰ Pré-alerte</button>
+        <span class="settings-row-sub" style="margin-right:4px" data-i18n="alTest">Tester :</span>
+        <button class="btn-test" data-test="wb" data-i18n="alBoss">💀 Boss</button>
+        <button class="btn-test" data-test="ht" data-i18n="alHt">🔥 Vague</button>
+        <button class="btn-test" data-test="lg" data-i18n="alLg">👹 Légion</button>
+        <button class="btn-test" data-test="pre" data-i18n="testPre">⏰ Pré-alerte</button>
       </div>
     </div>
     <div class="settings-section">
       <div class="settings-section-title" id="sett-title-channel">Chaîne Twitch</div>
       <div class="settings-channel-row">
-        <input type="text" id="sett-channel-input" placeholder="Nom de chaîne...">
+        <input type="text" id="sett-channel-input" placeholder="Nom de chaîne..." data-i18n-ph="chPh">
         <button class="btn-apply" id="sett-channel-apply">OK</button>
       </div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-title">YouTube Chat</div>
+      <div class="settings-section-title" data-i18n="ytTitle">YouTube Chat</div>
       <div class="settings-platform-row">
-        <span class="settings-platform-label">Clé API</span>
+        <span class="settings-platform-label" data-i18n="ytKey">Clé API</span>
         <input type="text" class="settings-platform-input" id="yt-api-key" placeholder="AIza...">
       </div>
       <div class="settings-platform-row">
-        <span class="settings-platform-label">Video ID</span>
-        <input type="text" class="settings-platform-input" id="yt-video-id" placeholder="id de la vidéo live">
+        <span class="settings-platform-label" data-i18n="ytVid">Video ID</span>
+        <input type="text" class="settings-platform-input" id="yt-video-id" placeholder="id de la vidéo live" data-i18n-ph="ytVidPh">
       </div>
       <div class="settings-channel-row">
-        <button class="btn-apply" id="yt-apply" style="flex:1">Connecter YouTube</button>
+        <button class="btn-apply" id="yt-apply" style="flex:1" data-i18n="ytApply">Connecter YouTube</button>
       </div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-title">Kick Chat</div>
+      <div class="settings-section-title" data-i18n="kickTitle">Kick Chat</div>
       <div class="settings-platform-row">
-        <span class="settings-platform-label">Channel slug</span>
-        <input type="text" class="settings-platform-input" id="kick-channel-input" placeholder="nomduchannel">
+        <span class="settings-platform-label" data-i18n="kickSlug">Channel slug</span>
+        <input type="text" class="settings-platform-input" id="kick-channel-input" placeholder="nomduchannel" data-i18n-ph="kickPh">
       </div>
       <div class="settings-channel-row">
-        <button class="btn-apply" id="kick-apply" style="flex:1">Connecter Kick</button>
+        <button class="btn-apply" id="kick-apply" style="flex:1" data-i18n="kickApply">Connecter Kick</button>
       </div>
     </div>
     <div class="settings-section">
@@ -993,10 +999,11 @@ input[type=range] { height: 4px; border-radius: 2px; cursor: pointer; }
         <div><div class="settings-row-label" id="sett-label-connected">Connecté en tant que</div><div class="settings-row-sub" id="sett-username">—</div></div>
       </div>
     </div>
-    <button class="btn-danger" id="sett-logout-btn">⏏ Déconnexion</button>
+    <button class="btn-danger" id="sett-logout-btn" data-i18n="logout">⏏ Déconnexion</button>
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script src="schedule.js"></script>
 <script src="alerts.js"></script>
 <script src="chatfx.js"></script>
@@ -1007,36 +1014,9 @@ const BOTS = new Set(['wizebot','streamelements','kofistreambot','streamlabs','n
 
 // ===== LANGUE =====
 let lang = localStorage.getItem('overlay_lang') || 'fr';
-
-const STRINGS = {
-  fr: {
-    timerPanel: 'D4 ÉVÉNEMENTS', chatPanel: 'LIVE',
-    wbName: 'Boss Mondial', htName: 'Vague Infernale', lgName: 'Légion',
-    active: 'En cours — fin dans', nextWb: 'Prochain dans', nextHt: 'Prochaine dans', nextLg: 'Prochaine dans',
-    htxName: 'Vague · Extension', pred: 'prévu', seeMap: 'voir la carte', ext: 'Extension', or: 'ou', at: 'à',
-    wbSpoken: 'Boss mondial', htSpoken: 'Vague infernale', lgSpoken: 'Légion', inMin: 'dans {n} minute{s}', now: 'maintenant',
-    loading: 'Chargement...', adText: 'Publicité en cours...',
-    settViewers: 'Viewers en direct', settTimers: 'Timers D4', settChannel: 'Chaîne Twitch', settAccount: 'Compte',
-    settConnected: 'Connecté en tant que', chatWaiting: 'En attente des messages...', chatPlaceholder: 'Envoyer un message...',
-    noViewers: 'Aucun viewer...', guestMode: 'Mode invité', online: 'EN LIGNE',
-    settLang: 'Langue', settDisplay: 'Affichage', settFontSize: 'Taille du texte',
-    settTimersLabel: 'Timers', settChatLabel: 'Chat', settOpacity: 'Opacité du fond',
-  },
-  en: {
-    timerPanel: 'D4 WORLD EVENTS', chatPanel: 'LIVE',
-    wbName: 'World Boss', htName: 'Helltide', lgName: 'Legion',
-    active: 'Active — ends in', nextWb: 'Next in', nextHt: 'Next in', nextLg: 'Next in',
-    htxName: 'Helltide · Expansion', pred: 'predicted', seeMap: 'see map', ext: 'Expansion', or: 'or', at: 'at',
-    wbSpoken: 'World boss', htSpoken: 'Helltide', lgSpoken: 'Legion', inMin: 'in {n} minute{s}', now: 'now',
-    loading: 'Loading...', adText: 'Ad break running...',
-    settViewers: 'Live viewers', settTimers: 'D4 Timers', settChannel: 'Twitch Channel', settAccount: 'Account',
-    settConnected: 'Logged in as', chatWaiting: 'Waiting for messages...', chatPlaceholder: 'Send a message...',
-    noViewers: 'No viewers yet...', guestMode: 'Guest mode', online: 'ONLINE',
-    settLang: 'Language', settDisplay: 'Display', settFontSize: 'Text size',
-    settTimersLabel: 'Timers', settChatLabel: 'Chat', settOpacity: 'Background opacity',
-  }
-};
-function t(key) { return (STRINGS[lang] || STRINGS.fr)[key] || key; }
+if (!I18N.LANGS.includes(lang)) lang = 'fr';
+// Traductions : voir i18n.js (fr, en, pl, sv)
+function t(key, ...args) { return I18N.tl(lang, key, ...args); }
 function setText2(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 function applyLang() {
   setText2('timer-panel-title', t('timerPanel'));
@@ -1055,9 +1035,11 @@ function applyLang() {
   setText2('sett-label-timers-size', t('settTimersLabel'));
   setText2('sett-label-chat-size', t('settChatLabel'));
   setText2('sett-label-opacity', t('settOpacity'));
-  setText2('toggle-ht', '🔥 ' + (lang === 'en' ? 'Tide' : 'Vague'));
-  setText2('toggle-lg', '👹 ' + (lang === 'en' ? 'Legion' : 'Légion'));
-  setText2('toggle-wb', '💀 Boss');
+  setText2('toggle-ht', t('toggleHt'));
+  setText2('toggle-lg', t('toggleLg'));
+  setText2('toggle-wb', t('toggleWb'));
+  I18N.applyDom(lang);
+  if (typeof refreshLangUI === 'function') refreshLangUI();
   const ci = document.getElementById('chat-input');
   if (ci) ci.placeholder = t('chatPlaceholder');
   const ce = document.getElementById('chat-empty-msg');
@@ -1151,7 +1133,7 @@ function startApp() {
   showPage('page-app');
   setText('chat-channel-label', '#' + channelName);
   setText('sett-channel-input', channelName);
-  setText('sett-username', isGuest ? '(mode invité)' : (userDisplayName || userLogin));
+  setText('sett-username', isGuest ? t('guestParen') : (userDisplayName || userLogin));
 
   // Restore saved platform settings in fields
   document.getElementById('yt-api-key').value = ytApiKey;
@@ -1229,7 +1211,7 @@ function setLang(code) {
 }
 function initLang() {
   const saved = localStorage.getItem('overlay_lang') || 'fr';
-  lang = saved;
+  lang = I18N.LANGS.includes(saved) ? saved : 'fr';
   updateLangBtn();
 }
 
@@ -1269,7 +1251,7 @@ let wbScraped = null; // { spawns: {ts: [{boss, region}]}, fetchedAt }
 
 function nowS() { return Math.floor(Date.now() / 1000); }
 function trN(key) { return D4S.tr(lang, key); }
-function hhmm(ts) { return new Date(ts * 1000).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+function hhmm(ts) { return new Date(ts * 1000).toLocaleTimeString(I18N.LOCALES[lang] || 'fr-FR', { hour: '2-digit', minute: '2-digit' }); }
 function escH(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function setHTML(id, html, title) {
   const el = document.getElementById(id); if (!el) return;
@@ -1290,9 +1272,9 @@ function setApiBadge(status, source) {
   if (!el) return;
   const src = source ? ` (${source})` : '';
   if (status === 'ok') {
-    el.textContent = '🟢WB'; el.style.color = '#4ade80'; el.title = 'Noms et régions des boss confirmés par helltides.com' + src;
+    el.textContent = '🟢WB'; el.style.color = '#4ade80'; el.title = t('badgeOk') + src;
   } else {
-    el.textContent = '🟡WB'; el.style.color = '#facc15'; el.title = 'helltides.com injoignable : horaires exacts, noms de boss = prévision';
+    el.textContent = '🟡WB'; el.style.color = '#facc15'; el.title = t('badgeFail');
   }
 }
 
@@ -1330,8 +1312,8 @@ function wbLocation(info) {
     return { html: '📍 ' + escH(parts.join(' · ')) + ' <span class="ok">✓</span>', title: arenas || '' };
   }
   let html = '📍 ' + escH(t('seeMap')) + ' <span class="pred">(' + escH(t('pred')) + ')</span>';
-  if (info.double) html += ' · 2ᵉ : Nahantu ' + escH(t('or')) + ' Skovos';
-  return { html, title: lang === 'en' ? 'Boss name is a prediction; the in-game map shows boss and arena about 1h before.' : 'Nom du boss = prévision ; la carte en jeu affiche le boss et l\'arène ~1h avant.' };
+  if (info.double) html += ' · ' + escH(t('wb2')) + ' : Nahantu ' + escH(t('or')) + ' Skovos';
+  return { html, title: t('wbPredTip') };
 }
 
 function timerClass(info) {
@@ -1377,7 +1359,7 @@ function updateTimerDisplay() {
   // Vague infernale — zones de base
   const ht = D4S.htInfo(now);
   setHTML('ht-loc', '📍 ' + escH(trN(ht.region)) + ' <span class="pred">(' + escH(t('pred')) + ')</span>',
-    lang === 'en' ? 'Region from the observed rotation; check the in-game map.' : 'Région issue de la rotation observée ; vérifie sur la carte en jeu.');
+    t('htTip'));
   paintRow('ht', ht, t('nextHt'));
 
   // Vague infernale — Nahantu / Skovos
@@ -1388,8 +1370,8 @@ function updateTimerDisplay() {
 
   // Légion
   const lg = D4S.lgInfo(now);
-  setHTML('lg-loc', '📍 ' + escH(t('seeMap')) + ' · Ext. ' + escH(lg.expSite) + ' <span class="pred">(' + escH(t('pred')) + ')</span>',
-    (lang === 'en' ? 'Base-game site: shown on the map shortly before.\nExpansion Legion (predicted): ' : 'Site de base : marqué sur la carte peu avant.\nLégion d\'extension (prévision) : ') + lg.expSite);
+  setHTML('lg-loc', '📍 ' + escH(t('seeMap')) + ' · ' + escH(t('ext')) + ' ' + escH(lg.expSite) + ' <span class="pred">(' + escH(t('pred')) + ')</span>',
+    t('lgTip') + lg.expSite);
   paintRow('lg', lg, t('nextLg'));
 
   // Alertes sonores
@@ -1416,24 +1398,29 @@ function alertEvents(now) {
 }
 
 const ALERT_UI = {
-  what(ev) {
+  // L = langue de l'annonce (celle de l'overlay, ou l'anglais si Windows n'a pas de voix pour elle)
+  what(ev, L) {
+    const tr = k => I18N.tl(L, k), nm = k => D4S.tr(L, k);
     if (ev.id === 'wb') {
-      const names = ev.confirmed ? ev.bosses.map(b => b.boss ? trN(b.boss) : '').filter(Boolean).join(lang === 'en' ? ' and ' : ' et ') : '';
-      const where = ev.confirmed ? ev.bosses.map(b => b.region ? trN(b.region) : '').filter(Boolean).join(lang === 'en' ? ' and ' : ' et ') : '';
-      return { name: t('wbSpoken') + (names ? ' ' + names : ''), where };
+      const names = ev.confirmed ? ev.bosses.map(b => b.boss ? nm(b.boss) : '').filter(Boolean).join(tr('and')) : '';
+      const where = ev.confirmed ? ev.bosses.map(b => b.region ? nm(b.region) : '').filter(Boolean).join(tr('and')) : '';
+      return { name: tr('wbSpoken') + (names ? ' ' + names : ''), where };
     }
-    if (ev.id === 'ht') return { name: t('htSpoken'), where: '' };
-    if (ev.id === 'htx') return { name: t('htSpoken'), where: 'Nahantu ' + t('or') + ' Skovos' };
-    return { name: t('lgSpoken'), where: '' };
+    if (ev.id === 'ht') return { name: tr('htSpoken'), where: '' };
+    if (ev.id === 'htx') return { name: tr('htSpoken'), where: 'Nahantu ' + tr('or') + ' Skovos' };
+    return { name: tr('lgSpoken'), where: '' };
   },
-  preText(ev, n) {
-    const w = this.what(ev);
-    return `${w.name} ${t('inMin').replace('{n}', n).replace('{s}', n > 1 ? 's' : '')}${w.where ? ', ' + w.where : ''}.`;
+  preText(ev, n, L) {
+    L = L || lang;
+    const w = this.what(ev, L);
+    return `${w.name} ${I18N.tl(L, 'inMin', n)}${w.where ? ', ' + w.where : ''}.`;
   },
-  startText(ev) {
-    const w = this.what(ev);
-    return `${w.name}, ${t('now')}${w.where ? ', ' + w.where : ''}.`;
-  }
+  startText(ev, L) {
+    L = L || lang;
+    const w = this.what(ev, L);
+    return `${w.name}, ${I18N.tl(L, 'now')}${w.where ? ', ' + w.where : ''}.`;
+  },
+  lang() { return lang; }
 };
 
 function updateTimerVisibility() {
@@ -1451,8 +1438,7 @@ function initAlertsUI() {
   const LEADS = [0, 1, 2, 5, 10, 15];
   ['wb', 'ht', 'lg'].forEach(k => {
     const sel = $('al-' + k + '-lead');
-    sel.innerHTML = LEADS.map(n => `<option value="${n}">${n ? '⏰ ' + n + ' min avant' : 'sans pré-alerte'}</option>`).join('');
-    sel.value = String(c[k].lead);
+    fillLeadOptions(sel, c[k].lead);
     $('al-' + k + '-start').checked = !!c[k].atStart;
     $('al-' + k + '-on').checked = !!c[k].on;
     sel.addEventListener('change', () => { c[k].lead = +sel.value; A.save(); });
@@ -1472,12 +1458,24 @@ function initAlertsUI() {
     const k = b.dataset.test;
     A.play(k);
     const sample = { wb: { id: 'wb', confirmed: true, bosses: [{ boss: 'Azmodan', region: 'Fractured Peaks' }] }, ht: { id: 'ht' }, lg: { id: 'lg' } };
-    if (c.voice) setTimeout(() => A.speak(k === 'pre' ? ALERT_UI.preText(sample.wb, 5) : ALERT_UI.startText(sample[k] || sample.wb), lang), k === 'wb' ? 2600 : 1200);
+    if (c.voice) setTimeout(() => { const L = A.voiceLang(lang); A.speak(k === 'pre' ? ALERT_UI.preText(sample.wb, 5, L) : ALERT_UI.startText(sample[k] || sample.wb, L), L); }, k === 'wb' ? 2600 : 1200);
   }));
   $('btn-sound').addEventListener('click', () => {
     c.enabled = !c.enabled; A.save(); refreshSoundBtn(); $('al-enabled').checked = c.enabled;
     if (c.enabled) { A.unlock(); A.play('pre'); }
   });
+  refreshSoundBtn();
+}
+const ALERT_LEADS = [0, 1, 2, 5, 10, 15];
+function fillLeadOptions(sel, value) {
+  sel.innerHTML = ALERT_LEADS.map(n => `<option value="${n}">${escH(n ? t('alMinBefore', n) : t('alNone'))}</option>`).join('');
+  sel.value = String(value);
+}
+function refreshAlertTexts() {
+  if (!window.D4Alerts) return;
+  ['wb', 'ht', 'lg'].forEach(k => { const sel = document.getElementById('al-' + k + '-lead'); if (sel) fillLeadOptions(sel, D4Alerts.cfg[k].lead); });
+  const sample = { id: 'wb', confirmed: true, bosses: [{ boss: 'Azmodan', region: 'Fractured Peaks' }] };
+  setText2('al-voice-sample', '« ' + ALERT_UI.preText(sample, 5, lang) + ' »');
   refreshSoundBtn();
 }
 function refreshSoundBtn() {
@@ -1486,7 +1484,7 @@ function refreshSoundBtn() {
   const on = D4Alerts.cfg.enabled;
   b.textContent = on ? '🔔' : '🔕';
   b.classList.toggle('muted', !on);
-  b.title = on ? 'Alertes sonores actives (clic : couper)' : 'Alertes sonores coupées (clic : réactiver)';
+  b.title = on ? t('soundOn') : t('soundOff');
 }
 initAlertsUI();
 
@@ -1965,7 +1963,7 @@ function showAdAlert(duration) {
 
 // ===== SETTINGS =====
 function openSettings() {
-  setText('sett-username', isGuest ? '(mode invité)' : (userDisplayName || userLogin || '—'));
+  setText('sett-username', isGuest ? t('guestParen') : (userDisplayName || userLogin || '—'));
   setText('sett-channel-input', channelName || '');
   document.getElementById('toggle-viewers').checked = showViewers;
   document.getElementById('toggle-timers').checked = showTimers;
@@ -1978,21 +1976,21 @@ function openSettings() {
 // ===== EVENTS =====
 document.getElementById('btn-twitch-auth').addEventListener('click', async () => {
   const status = document.getElementById('auth-status');
-  status.textContent = '🔄 Ouverture du navigateur...';
+  status.textContent = t('authOpening');
   status.style.color = '';
   try {
-    const result = await window.electronAPI.startOAuth();
+    const result = await window.electronAPI.startOAuth(lang);
     if (result && result.token) {
       token = result.token;
       localStorage.setItem('twitch_token', token);
-      status.textContent = '✅ Token reçu, vérification...';
+      status.textContent = t('authTokenOk');
       const me = await fetchMe(token);
       if (me) {
         userLogin = me.login; userDisplayName = me.display_name; userAvatar = me.profile_image_url;
         isGuest = false; goToChannel();
-      } else { status.textContent = '❌ Token invalide'; localStorage.removeItem('twitch_token'); }
-    } else { status.textContent = '❌ ' + (result?.error || 'Annulé'); }
-  } catch(e) { status.textContent = '❌ Erreur: ' + e.message; }
+      } else { status.textContent = t('authTokenBad'); localStorage.removeItem('twitch_token'); }
+    } else { status.textContent = '❌ ' + (result?.error || t('authCancelled')); }
+  } catch(e) { status.textContent = t('authError') + e.message; }
 });
 
 document.getElementById('btn-guest').addEventListener('click', () => {
@@ -2013,13 +2011,38 @@ document.getElementById('btn-settings').addEventListener('click', openSettings);
 document.getElementById('btn-back').addEventListener('click', () => { applyLang(); showPage('page-app'); });
 
 document.getElementById('btn-lang').addEventListener('click', () => {
-  setLang(lang === 'fr' ? 'en' : 'fr');
+  const L = I18N.LANGS;
+  chooseLang(L[(L.indexOf(lang) + 1) % L.length]);
+});
+function chooseLang(l) {
+  setLang(l);
+  applyLang();
   updateTimerDisplay();
   updateLangBtn();
-});
+}
 function updateLangBtn() {
   const btn = document.getElementById('btn-lang');
-  if (btn) btn.textContent = lang === 'fr' ? '🇫🇷' : '🇬🇧';
+  if (btn) btn.textContent = I18N.LABELS[lang];
+}
+// Boutons de langue (écran d'accueil + paramètres)
+function buildLangButtons(containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = '';
+  I18N.LANGS.forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'btn-lang-opt' + (l === lang ? ' active' : '');
+    b.textContent = I18N.LABELS[l];
+    b.title = I18N.NATIVE[l];
+    b.addEventListener('click', () => chooseLang(l));
+    box.appendChild(b);
+  });
+}
+function refreshLangUI() {
+  buildLangButtons('auth-lang');
+  buildLangButtons('sett-lang-row');
+  refreshAlertTexts();
+  updateLangBtn();
 }
 
 function doLogout() {
@@ -2031,7 +2054,7 @@ function doLogout() {
   if (viewersIntervalId) clearInterval(viewersIntervalId);
   showPage('page-auth');
 }
-document.getElementById('btn-logout').addEventListener('click', () => { if (confirm('Se déconnecter ?')) doLogout(); });
+document.getElementById('btn-logout').addEventListener('click', () => { if (confirm(t('confirmLogout'))) doLogout(); });
 document.getElementById('sett-logout-btn').addEventListener('click', doLogout);
 
 document.getElementById('toggle-wb').addEventListener('click', () => { showWB = !showWB; document.getElementById('toggle-wb').classList.toggle('active', showWB); updateTimerVisibility(); });
@@ -2056,7 +2079,7 @@ document.getElementById('chat-input').addEventListener('keydown', (e) => { if (e
 document.getElementById('yt-apply').addEventListener('click', () => {
   const key = document.getElementById('yt-api-key').value.trim();
   const vid = document.getElementById('yt-video-id').value.trim();
-  if (!key || !vid) { alert('Clé API et Video ID requis'); return; }
+  if (!key || !vid) { alert(t('ytRequired')); return; }
   ytApiKey = key; ytVideoId = vid;
   localStorage.setItem('yt_api_key', key);
   localStorage.setItem('yt_video_id', vid);
@@ -2067,7 +2090,7 @@ document.getElementById('yt-apply').addEventListener('click', () => {
 // Kick settings
 document.getElementById('kick-apply').addEventListener('click', () => {
   const slug = document.getElementById('kick-channel-input').value.trim();
-  if (!slug) { alert('Channel slug requis'); return; }
+  if (!slug) { alert(t('kickRequired')); return; }
   kickChannel = slug;
   localStorage.setItem('kick_channel', slug);
   startKickChat(slug);
